@@ -384,7 +384,10 @@
                             }
                         }
                         Write-Verbose -Message "[$($MyInvocation.MyCommand)] [$DiskNumber] System Partition [$($SystemPartition.partitionNumber)] : Running [$windir\System32\bcdBoot.exe] -> $bcdBootArgs"
-                        RunExecutable -Executable "$windir\System32\bcdBoot.exe" -Arguments $bcdBootArgs @ParametersToPass
+                        # RunExecutable -Executable "$windir\System32\bcdBoot.exe" -Arguments $bcdBootArgs @ParametersToPass
+                        # FIX for WIN11 bcrypt.dll error: use host bdcBoot.exe
+                        # TODO: Clean this up by adding a -UseHostBcdBoot switch
+                        RunExecutable -Executable (Join-Path $env:windir "System32\bcdBoot.exe") -Arguments $bcdBootArgs @ParametersToPass
                     }
                     #endregion
 
